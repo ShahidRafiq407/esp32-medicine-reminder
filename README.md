@@ -18,6 +18,17 @@ flowchart TD
 - The firmware can synchronize its clock over NTP and keeps the schedule on the device.
 - The alarm logic handles acknowledgement and snooze. A DHT sensor provides ambient temperature and humidity readings.
 
+## Components
+
+| Component | Use | Verified model or detail |
+| --- | --- | --- |
+| DOIT ESP32 DevKit V1 | Reminder controller | PlatformIO esp32doit-devkit-v1 |
+| DS3231 | Real-time clock | I2C RTC used in firmware |
+| SSD1306 OLED | Countdown and prompts | 128 × 64, I2C address 0x3C |
+| DHT11 | Ambient sensing | Temperature and humidity input |
+| Buzzer and status LED | Local alarm outputs | Separate GPIO outputs |
+| Push button | Acknowledgement and snooze | Input with internal pull-up |
+
 ## Pin assignments
 
 | Board | Signal | Pin | Notes |
@@ -37,3 +48,17 @@ flowchart TD
 ## Configuration notes
 
 - This is a prototype reminder. The code and photo do not establish clinical use or reminder reliability.
+
+## Release notes
+
+- The shareable firmware runs locally with a DS3231 clock, screen, button, and alarm. It omits the original Blynk and NTP integrations and uses configurable demonstration reminder times.
+
+## Source files
+
+- [source/platformio.ini](source/platformio.ini)
+- [source/src/main.cpp](source/src/main.cpp)
+
+## Project images
+
+![Original bench photo of the ESP32 reminder, OLED countdown, button and buzzer.](assets/media/reminder-bench-prototype.webp)
+*Original bench photo of the ESP32 reminder, OLED countdown, button and buzzer.*
